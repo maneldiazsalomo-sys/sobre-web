@@ -185,12 +185,14 @@ float pa=texture2D(uT,vO.xy*uP.x*1.7).z;diffuseColor.rgb*=mix(c0,vec3(1.),(1.-c0
     let model = 'sobre', p = 0, goal = 0, mode = 'hold', dur = 4.4, done = null, hue = [...K.olivera], hueTo = K.olivera, ch = [...Q.olivera], chTo = Q.olivera, lastRect = '', lastTxt = null;
     const setHue = () => { for (const k of ['l', 'lb', 'cloth', 'lidc']) Ms[k].color.setRGB(...hue); Ms.w.color.setRGB(...hue.map(v => v * 1.1)); U.uCh.value.setRGB(...ch); };
 
+    let macro = 0;
     function pose(t, r, now) {
-      const S = env.visible, B = bx.visible, port = r.h / r.w; let y, el, k, az = 0;
+      const S = env.visible, B = bx.visible, port = r.h / r.w; let y, el, k, az = 0, g = calm ? 0 : ease(t / .12) * (1 - ease((t - .15) / .28));
+      macro = S ? g : 0;
       if (S) {
-        const a = ma((t - .02) / .40), s = ma((t - .27) / .36), l = ma((t - .56) / .42), lz = ease((t - .55) / .22), up = Math.sin(Math.PI * l);
+        const a = ma((t - .12) / .32), s = ma((t - .30) / .33), l = ma((t - .56) / .42), lz = ease((t - .55) / .22), up = Math.sin(Math.PI * l);
         // la solapa cau, rebota una mica i no queda mai plana del tot
-        hin.rotation.x = -(1.5 + a * (176 + 2.3 * ease(s * 1.6))) * R + molla(t - .27, 4.5) * .06; hin.position.z = .062 - .05 * ease((a - .5) * 2); U.uB.value = .95 * Math.sin(Math.PI * a) + .03 * a * (1 - s);
+        hin.rotation.x = -(1.5 + a * (176 + 2.3 * ease(s * 1.6))) * R + molla(t - .34, 4.5) * .06; hin.position.z = .062 - .05 * ease((a - .5) * 2); U.uB.value = .95 * Math.sin(Math.PI * a) + .03 * a * (1 - s);
         const ph = U.uB.value * .94, b = U.uB.value; seal.position.set(0, b > 1e-4 ? -Math.sin(ph) / b - Math.sin(ph) * .016 : -.94, b > 1e-4 ? -(1 - Math.cos(ph)) / b + Math.cos(ph) * .016 : .016); seal.rotation.x = ph;
         // la targeta frega en sortir: gira un pèl, es corba en l'aire i cau una mica torta
         cd.position.set(.012 * Math.sin(s * 5) * (1 - l) + .015 * l, 1.98 * s - 1.70 * l, .026 + .026 * s + .05 * ease((s - .955) / .045) * (1 - lz) + .012 * lz + .40 * up * (1 - l * .3)); cd.rotation.set(.044 * s * (1 - lz) - .26 * up, .07 * up, .010 * Math.sin(s * 6.283) * (1 - l) + .034 * l);
@@ -204,6 +206,8 @@ float pa=texture2D(uT,vO.xy*uP.x*1.7).z;diffuseColor.rgb*=mix(c0,vec3(1.),(1.-c0
         const l = ma(t / .34), m = ma((t - .20) / .56), up = Math.sin(Math.PI * m); lid.position.set(.03 * m, 2.0 * m, l * .30 * (1 - m) - .025 * m + .52 * up); lid.rotation.set(-.20 * l * (1 - m) - .163 * m - .10 * up + molla(t - .60, 4) * .02, 0, .018 * m);
         const w0 = Math.min(r.w * .70 / 1.7, r.h * .60 / 2.2), w1 = Math.min(r.w * .80 / 1.36, r.h * .74 / 1.9), f = ease((t - .35) / .65); k = mix(w0, w1, f); y = mix(-.12, mix(.02, -.1, lim(port - .6)), f); el = mix(60, 72, f); az = mix(10, 0, ease(t));
       } else { U.uBut.value.y = 0; Ms.c.userData.me.uC.value.set(.024, .014); k = Math.min(r.w * .82 / 1.36, r.h * .8 / 1.84); y = -.1; el = 80; }
+      // una sola presa: la càmera s'acosta al segell i recula mentre s'obre
+      if (S) { k *= 1 + 1.25 * g; el -= 17 * g; az += 9 * g; y += .05 * g; } else if (B) { k *= 1 + .5 * g; el -= 8 * g; az -= 6 * g; }
       { const w = calm || !opt.wind ? 0 : 1; az += (Math.sin(now * .41) * .28 + Math.sin(now * .97 + 1) * .10) * w; el += (Math.sin(now * .33 + 2) * .20 + Math.sin(now * .83) * .07) * w; } az += px * 3.2 * (opt.tilt || 0); el = Math.min(86, el - py * 2.2 * (opt.tilt || 0));
       const e = el * R, zt = B ? .18 : .03; cam.up.set(0, 1, 0); cam.position.set(D * Math.cos(e) * Math.sin(az * R), y - D * Math.cos(e) * Math.cos(az * R), zt + D * Math.sin(e)); cam.lookAt(0, y, zt); cam.fov = 2 * Math.atan(H / 2 / (k * D)) / R; cam.aspect = W / H; cam.setViewOffset(W, H, W / 2 - (r.x + r.w / 2), H / 2 - (r.y + r.h / 2), W, H); cam.updateProjectionMatrix();
     }
@@ -214,7 +218,7 @@ float pa=texture2D(uT,vO.xy*uP.x*1.7).z;diffuseColor.rgb*=mix(c0,vec3(1.),(1.-c0
       gl.shadowMap.needsUpdate = true; if (lens) lens(r, t); else gl.render(sc, cam);
     }
     // objectiu macro: es dibuixa a part i es revela amb desenfocament, vinyeta i gra de pel·lícula
-    let lens = null, rt = null;
+    let lens = null, rt = null, prof = 1;
     if (gl.extensions.has('EXT_color_buffer_float') || gl.extensions.has('EXT_color_buffer_half_float')) {
       rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }); const u = { T: { value: rt.texture }, S: { value: new THREE.Vector2 }, F: { value: new THREE.Vector4 }, Z: { value: 0 } };
       const qm = new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 v;uniform sampler2D T;uniform vec2 S;uniform vec4 F;uniform float Z;
@@ -225,7 +229,7 @@ vec2 e=(v-.5)*vec2(.9,1.);s*=1.-.42*dot(e,e);gl_FragColor=vec4(s,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 gl_FragColor.rgb+=(h(gl_FragCoord.xy+Z)-.5)*.030;}` }), qs = new THREE.Scene, qc = new THREE.Camera, mq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), qm); mq.frustumCulled = false; qs.add(mq);
-      lens = (r, t) => { const w = cv.width, h = cv.height; if (rt.width !== w || rt.height !== h) rt.setSize(w, h); u.S.value.set(w, h); u.F.value.set(1 - (r.y + r.h / 2) / H, .33 * r.h / H, .42 * r.h / H, .0125 * r.h * h / H); u.Z.value = opt.wind && !calm ? Math.floor(t * 24) % 97 * 7.1 : 0; gl.setRenderTarget(rt); gl.render(sc, cam); gl.setRenderTarget(null); const a = gl.shadowMap.needsUpdate; gl.render(qs, qc); gl.shadowMap.needsUpdate = a; };
+      lens = (r, t) => { prof = 1 + .9 * macro; const w = cv.width, h = cv.height; if (rt.width !== w || rt.height !== h) rt.setSize(w, h); u.S.value.set(w, h); u.F.value.set(1 - (r.y + r.h / 2) / H, .33 * r.h / H, .42 * r.h / H, .0125 * prof * r.h * h / H); u.Z.value = opt.wind && !calm ? Math.floor(t * 24) % 97 * 7.1 : 0; gl.setRenderTarget(rt); gl.render(sc, cam); gl.setRenderTarget(null); const a = gl.shadowMap.needsUpdate; gl.render(qs, qc); gl.shadowMap.needsUpdate = a; };
     }
     const v = { cv, get p() { return p; }, get model() { return model; },
       set(m, c, now) { if (m !== model) { model = m; dirty = true; } env.visible = sA.visible = sB.visible = model === 'sobre'; bx.visible = model === 'cofre'; sC.visible = model !== 'sobre'; solo.visible = model === 'targeta'; U.uAo.value = tex[model === 'sobre' ? 'ao_env' : model === 'cofre' ? 'ao_box' : 'blank'] || null; hueTo = K[c] || K.olivera; if (Q[c]) chTo = Q[c]; if (now || calm) { hue = [...hueTo]; ch = [...chTo]; } setHue(); v.wake(); if (lastTxt) v.text(lastTxt); },
