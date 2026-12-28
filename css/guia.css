@@ -13,8 +13,11 @@
 .guia .nota,.guia .data{color:var(--sub);font-size:16px}.guia .data{margin-bottom:16px}
 .guia #calc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:34px;font-weight:700}.guia #calc input{min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff}
 .guia .fi{margin-top:64px;padding-top:34px;border-top:2px solid var(--ink)}.guia .fi h2{margin-top:0}.guia .fi .pill{margin-top:20px}
-.guies{display:flex;flex-wrap:wrap;gap:6px 22px}.guies a{padding:8px 0;text-underline-offset:4px}
 @media(max-width:560px){.guia{padding-top:104px}.guia table{font-size:16px}.guia th,.guia td{padding-right:12px}}
 .guia tbody td:nth-child(2){min-width:5.2em}
-#nav:has(+.guia){padding-right:8px}#nav:has(+.guia) #cta{display:inline-flex}
+#nav:has(+.guia) #cta{display:inline-flex}
 .guia h1+p:not(.lead){margin-top:26px}
+
+/* portada del blog */
+.guia.blog{max-width:1180px;padding-top:clamp(56px,7vw,104px)}.blog section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px clamp(28px,5vw,80px);align-items:start;margin-top:clamp(56px,7vw,100px)}.blog section>div{position:sticky;top:100px}.blog img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:var(--r)}.guia.blog h2{margin:16px 0 0}.guia.blog ul{list-style:none;padding:0;display:block}.blog li a{display:grid;gap:6px;padding:22px 0;border-top:1px solid var(--ratlla);text-decoration:none!important}.blog li:last-child a{border-bottom:1px solid var(--ratlla)}.blog li b{font-weight:600;font-size:clamp(20px,1.9vw,25px);line-height:1.2;letter-spacing:-.018em;text-wrap:balance}.blog li span{color:var(--sub);font-size:17px;line-height:1.45}.blog li a:active{opacity:.55}@media(hover:hover) and (pointer:fine){.blog li a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--accent)}}
+@media(max-width:760px){.blog section{grid-template-columns:minmax(0,1fr);gap:16px}.blog section>div{position:static;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}.guia.blog h2{margin:0}.blog img{aspect-ratio:1.25;border-radius:12px}}
