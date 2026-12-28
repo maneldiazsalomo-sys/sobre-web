@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i), $$ = (q, r = document) => [...r.querySelectorAll(q)], eur = n => n ? `${n} €` : 'Gratis';
 const M = {
   targeta: { n: 'Targeta', p: 0, v: 'La llegeixen.', t: ['Els noms, el dia, el lloc i el mapa', 'Surt oberta, sense vídeo', 'Porta «Feta amb Sobre» al peu'] },
-  sobre: { n: 'Sobre', p: 20, v: 'L\'obren.', t: ['El sobre s\'obre, del color que vulgueu', 'La vostra frase, la vostra tinta i la vostra firma', 'Us contesten per WhatsApp', 'La podeu canviar després d\'enviar-la'] },
+  sobre: { n: 'Sobre', p: 20, v: 'L\'obren.', t: ['El sobre s\'obre, del color que vulgueu', 'La vostra frase, la vostra tinta i la vostra firma', 'El nom de cada convidat, escrit al sobre', 'Us contesten per WhatsApp', 'La podeu canviar després d\'enviar-la'] },
   cofre: { n: 'Cofre', p: 50, v: 'La tornen a obrir.', t: ['La capsa amb els anells', 'Tot el que porta Sobre', 'Tres idiomes, el programa i les vostres fotos', 'Reserva la data, gràcies i kit per imprimir'] } };
 const X = { xs: ['Reserva la data', 'Un avís per enviar mesos abans', 5], xk: ['Kit per imprimir', 'Menú, taules, llista de llocs i gràcies, en PDF', 15], xt: ['Gràcies', 'El mateix vídeo, l\'endemà, amb la vostra foto', 5] };
 const LL = { anglesa: 'Cal·ligrafia', classica: 'Impremta', cartell: 'Cartell', ma: 'A mà', maquina: 'Màquina', retro: 'Setantes', fina: 'Fina', cinema: 'Cinema' }, ENLL = ['i', '&', '+', '♥'];
@@ -45,12 +45,13 @@ let pas = () => {};
 /* una peça filmada: toca-la i s'obre */
 const punt = (k, n, h, c) => `<button type="button" data-c="${k}" aria-pressed="${k === c}" aria-label="${n}" title="${n}" style="--c:${h}"></button>`, sws = c => Object.entries(COL).map(([k, v]) => punt(k, v[0], v[1], c)).join('') + (Tint.va ? Object.entries(MESCOL).map(([k, n]) => punt(k, n, k, c)).join('') : '');
 function Peca(box, m, txt) { box.classList.add('peca'); box.dataset.nav = 1; const st = Stage(box), b = el('button', 'toc'); b.type = 'button'; b.innerHTML = '<span></span>'; box.append(b); let cur = m;
-  const lab = t => { b.firstChild.textContent = t; }, p = { get m() { return cur; }, tenyeix(c) { st.set(cur, c); }, up() { const d = mostra(cur); st.set(cur, s.c); st.text(d, 'ca'); b.hidden = cur === 'targeta' || CALM; }, posa(n, play) { const nou = n !== cur; cur = n; p.up(); if (nou || play) play ? p.obre(250) : p.tanca(); }, tanca() { st.closed(); lab(st.moves ? txt() : ''); b.classList.remove('ob'); }, obre(w = 0) { st.closed(); if (!st.moves) return; b.classList.add('ob'); lab(''); st.play(w, () => lab('Torna-la a obrir')); } };
+  const lab = t => { b.firstChild.textContent = t; }, p = { get m() { return cur; }, tenyeix(c) { st.set(cur, c); }, up() { const d = { ...mostra(cur), per: box.id === 'gran' ? $('operi').value : '' }; st.set(cur, s.c); st.text(d, 'ca'); b.hidden = cur === 'targeta' || CALM; }, posa(n, play) { const nou = n !== cur; cur = n; p.up(); if (nou || play) play ? p.obre(250) : p.tanca(); }, tanca() { st.closed(); lab(st.moves ? txt() : ''); b.classList.remove('ob'); }, obre(w = 0) { st.closed(); if (!st.moves) return; b.classList.add('ob'); lab(''); st.play(w, () => lab('Torna-la a obrir')); } };
   b.onclick = () => p.obre(); listen.push(() => p.up()); st.set(m, s.c); p.up(); p.tanca(); return p; }
 let gran, esc;
 near($('gran'), '900px', () => { gran = Peca($('gran'), 'sobre', () => 'Toca el segell'); }); $('osw').innerHTML = sws('olivera');
 const paletes = [], marca = () => { $$('.sw [data-c]').forEach(b => b.ariaPressed = b.dataset.c === s.c); paletes.forEach(p => p.mostra(s.c)); };
 const color = c => { s.c = c; marca(); sync(); draw(); listen.forEach(f => f()); };
+$('operi').oninput = () => { gran?.up(); if ($('gran').dataset.st !== '0') gran?.tanca(); };
 $('osw').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { color(b.dataset.c); gran?.tanca(); } };
 /* mentre es mou el dit només es tenyeix el que es veu; en deixar-lo, es posa a tot arreu */
 let pend = 0; const prova = (peca, c, fi, acaba) => { s.c = c; if (fi) { cancelAnimationFrame(pend); pend = 0; color(c); return acaba(); } if (!pend) pend = requestAnimationFrame(() => { pend = 0; peca(s.c); }); };
@@ -117,7 +118,7 @@ $('cf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''
 $('again').onclick = () => { $('cfg').scrollTop = 0; inv.closed(); inv.open(100); }; $('asg').onclick = () => guest();
 /* la firma: el traç es guarda com a dibuix, només en aquest dispositiu */
 { const p = $('pad'); let L = null, base = ''; const pt = e => { const r = p.getBoundingClientRect(); return [lim((e.clientX - r.left) / r.width * 600, 4, 596), lim((e.clientY - r.top) / r.height * 220, 4, 216)].map(v => +v.toFixed(1)); };
-  const path = l => { if (l.length < 2) return `M${l[0][0]} ${l[0][1]}L${l[0][0] + .5} ${l[0][1]}`; let d = `M${l[0][0]} ${l[0][1]}`; for (let i = 1; i < l.length - 1; i++) d += `Q${l[i][0]} ${l[i][1]} ${((l[i][0] + l[i + 1][0]) / 2).toFixed(1)} ${((l[i][1] + l[i + 1][1]) / 2).toFixed(1)}`; const z = l[l.length - 1]; return d + `L${z[0]} ${z[1]}`; };
+  const path = tracat;
   p.onpointerdown = e => { e.preventDefault(); p.setPointerCapture(e.pointerId); L = [pt(e)]; base = s.sig; $('padt').hidden = true; }; p.onpointermove = e => { if (!L) return; for (const x of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const q = pt(x), u = L[L.length - 1]; if (Math.hypot(q[0] - u[0], q[1] - u[1]) > 2.5) L.push(q); } $('padp').setAttribute('d', base + path(L)); };
   p.onpointerup = p.onpointercancel = () => { if (!L) return; if ((base + path(L)).length < 12000) s.sig = base + path(L); L = null; sync(); draw(); inv.done(); listen.forEach(f => f()); }; $('padx').onclick = () => { s.sig = ''; sync(); draw(); inv.done(); listen.forEach(f => f()); }; }
 $('ph').onchange = async e => { const f = [...e.target.files].filter(x => x.type.startsWith('image/')); e.target.value = ''; let bad = 0;
@@ -140,6 +141,12 @@ function buy() {
   for (const r of rows) { const d = el('div'); d.append(el('span', '', r[0]), el('span', '', r[1])); li.append(d); }
   c.replaceChildren(h, el('p', '', `${s.n1} i ${s.n2}, ${longDate(s.day, 'ca')}.`), li); if (s.m !== 'targeta' && !s.phone) c.append(el('p', 'tip', 'Encara no hi ha cap telèfon de WhatsApp. Sense telèfon, els convidats no podran confirmar.'));
   c.append(b, el('p', 'note', 'Això és una mostra. No es cobra res i no demanem cap targeta.')); b.onclick = paid; if (!$('pay').open) open($('pay')); }
+/* prova de debò: un enllaç que porta la invitació a dins */
+{ let link = '', cua = 0; const txt = () => { const o = own(s), per = perq(); return `${per ? per + '! ' : ''}${$('wt').textContent}. ${o.n1} i ${o.n2}`; }, perq = () => s.m === 'targeta' ? '' : $('pper').value.trim();
+  const up = async () => { const n = ++cua, c = await Enllac.fes({ ...s, n1: own(s).n1, n2: own(s).n2 }, s0); if (n !== cua) return; const per = perq(); link = `${Enllac.arrel}#i=${c}${per ? '&per=' + encodeURIComponent(per) : ''}`; $('ptx').textContent = txt(); $('pwa').href = 'https://wa.me/?text=' + encodeURIComponent(`${txt()}\n${link}`); };
+  $('penv').onclick = () => { $('pperl').hidden = s.m === 'targeta'; $('pfo').hidden = !photos.length; $('pmsg').textContent = ''; up(); open($('prova')); }; $('pper').oninput = up; $('pfm').onsubmit = e => e.preventDefault();
+  $('pcp').onclick = async () => { await up(); try { await navigator.clipboard.writeText(link); $('pmsg').textContent = 'Copiat. Obre\'l en un altre mòbil i ho veuràs.'; } catch { $('pmsg').textContent = 'Aquí no es pot copiar. Prova amb WhatsApp.'; } };
+  $('pve').onclick = () => guest('inv', { ...s, per: perq() }); }
 function paid() {
   const link = `sobre.example/${slug()}`, text = `${$('wt').textContent}. ${s.n1} i ${s.n2}`, c = $('payc'), h = el('h2', '', 'Ja la teniu.'), w = el('div', 'wa'), p = el('span'), bt = el('div', 'bt'); h.id = 'payh'; p.append(text, el('br'), el('u', '', link)); w.append(p);
   const add = (n, f, alt) => { const b = el('button', 'pill' + (alt ? ' alt' : ''), n); b.type = 'button'; b.onclick = f; bt.append(b); return b; };
@@ -157,8 +164,11 @@ $('kf').onsubmit = async e => { e.preventDefault(); const say = x => $('kmsg').t
   catch (x) { say(x?.code === 'declined' ? 'No s\'ha baixat.' : 'Aquí no es pot baixar el PDF. Prova-ho en un ordinador.'); } };
 
 $('th').innerHTML = '<tr><td></td>' + Object.values(M).map(m => `<th scope="col">${m.n}</th>`).join('') + '</tr>';
-$('tb').innerHTML = [['Què es veu a la pantalla', 'Una targeta', 'Un sobre que s\'obre', 'Una capsa que s\'obre'], ['Què arriba a casa', 'Res', 'Res', 'Res'], ['Noms, data, lloc i mapa', 'Sí', 'Sí', 'Sí'], ['La vostra frase i la firma', '–', 'Sí', 'Sí'], ['Color del sobre o de la capsa', '1', 'El que vulgueu', 'El que vulgueu'], ['Tinta de la targeta', '1', 'La que vulgueu', 'La que vulgueu'], ['Lletra dels noms', '8', '8', '8'], ['Confirmació per WhatsApp', '–', 'Sí', 'Sí'], ['Vestit, transport, hotels i regal', '–', 'Sí', 'Sí'], ['Compte enrere', '–', 'Sí', 'Sí'], ['Canvis després d\'enviar-la', '–', 'Sí', 'Sí'], ['Sense la nostra marca', '–', 'Sí', 'Sí'], ['Idiomes', '1', '1', 'Fins a 3'], ['Programa del dia i fotos', '–', '–', 'Sí'], ['Reserva la data', '+5 €', '+5 €', 'Inclosa'], ['Kit per imprimir', '+15 €', '+15 €', 'Inclòs'], ['Gràcies', '+5 €', '+5 €', 'Incloses'], ['Enllaç actiu després', '1 mes', '1 any', '3 anys']].map(r => '<tr>' + r.map((c, i) => i ? `<td>${c === '–' ? '<span role="img" aria-label="No inclòs">–</span>' : c}</td>` : `<th scope="row">${c}</th>`).join('') + '</tr>').join('');
+$('tb').innerHTML = [['Què es veu a la pantalla', 'Una targeta', 'Un sobre que s\'obre', 'Una capsa que s\'obre'], ['Què arriba a casa', 'Res', 'Res', 'Res'], ['Noms, data, lloc i mapa', 'Sí', 'Sí', 'Sí'], ['La vostra frase i la firma', '–', 'Sí', 'Sí'], ['Color del sobre o de la capsa', '1', 'El que vulgueu', 'El que vulgueu'], ['Tinta de la targeta', '1', 'La que vulgueu', 'La que vulgueu'], ['Lletra dels noms', '8', '8', '8'], ['El nom del convidat a fora', '–', 'Sí', 'Sí'], ['Les vostres inicials', '–', 'Al segell', 'A la tapa'], ['Confirmació per WhatsApp', '–', 'Sí', 'Sí'], ['Botó per apuntar-ho al calendari', '–', 'Sí', 'Sí'], ['Vestit, transport, hotels i regal', '–', 'Sí', 'Sí'], ['Compte enrere', '–', 'Sí', 'Sí'], ['Canvis després d\'enviar-la', '–', 'Sí', 'Sí'], ['Sense la nostra marca', '–', 'Sí', 'Sí'], ['Idiomes', '1', '1', 'Fins a 3'], ['Programa del dia i fotos', '–', '–', 'Sí'], ['Reserva la data', '+5 €', '+5 €', 'Inclosa'], ['Kit per imprimir', '+15 €', '+15 €', 'Inclòs'], ['Gràcies', '+5 €', '+5 €', 'Incloses'], ['Enllaç actiu després', '1 mes', '1 any', '3 anys']].map(r => '<tr>' + r.map((c, i) => i ? `<td>${c === '–' ? '<span role="img" aria-label="No inclòs">–</span>' : c}</td>` : `<th scope="row">${c}</th>`).join('') + '</tr>').join('');
 
-const start = d => { let saved = d?.s; if (!saved) try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {} s = clean(saved); ves(0, false); draw(); inv.done(); noms(); };
+/* algú ha obert un enllaç de prova: només veu la invitació */
+const rep = async R => { try { const d = clean(await Enllac.llegeix(R.t)); d.per = d.m === 'targeta' ? '' : R.per; document.title = `${d.n1} i ${d.n2}`; $('pv').removeAttribute('src'); $('pv').load(); guest('inv', d, []); } catch { document.documentElement.classList.remove('rep'); history.replaceState(null, '', location.pathname); $('trenc').hidden = false; } };
+addEventListener('hashchange', () => { if (Enllac.rebut) location.reload(); });
+const start = d => { let saved = d?.s; if (!saved) try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {} s = clean(saved); ves(0, false); draw(); inv.done(); noms(); const R = Enllac.rebut; if (R) rep(R); };
 const h = window.claude?.hot; h?.snapshot?.(() => ({ s })); h?.ready ? h.ready(start) : start(h?.data);
 }
