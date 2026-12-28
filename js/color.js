@@ -1,7 +1,7 @@
 // Els colors. Quatre estan filmats; qualsevol altre es tenyeix en directe damunt de la presa d'olivera.
 const COL = { olivera: ['Olivo', '#7f9a2b'], argila: ['Arcilla', '#c2483a'], mar: ['Mar', '#3f78bd'], sorra: ['Arena', '#dfae52'] };
 const MESCOL = { '#eb9fb4': 'Rosa', '#a38fd0': 'Lavanda', '#8fc4bd': 'Agua', '#e8743b': 'Mandarina', '#1f5140': 'Bosque', '#25335f': 'Noche', '#6d1f33': 'Vino', '#f1e9da': 'Crudo' };
-const esHex = c => /^#[0-9a-f]{6}$/i.test(c), hexDe = c => COL[c]?.[1] || c, nomColor = c => (COL[c]?.[0] || MESCOL[c] || (typeof FILS !== 'undefined' && FILS?.[c]) || `color ${c}`).toLowerCase();
+const esHex = c => /^#[0-9a-f]{6}$/i.test(c), hexDe = c => COL[c]?.[1] || c, nomColor = c => (COL[c]?.[0] || (typeof FILS !== 'undefined' && FILS?.[c]) || (typeof SOBRES !== 'undefined' && SOBRES[c]) || MESCOL[c] || `color ${c}`).toLowerCase();
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), aHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 const llum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 // El mateix color, enfosquit fins que s'hi llegeixi bé
