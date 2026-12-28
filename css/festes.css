@@ -1,0 +1,30 @@
+/* El món de cada celebració. Un color, una lletra i un sol objecte per pàgina. */
+.gran .esc2,.st .esc2{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mon{position:relative;height:100svh;min-height:620px;overflow:hidden}.mon .gran{position:absolute;inset:0;min-height:0;background:none}.mon::before,.mon::after{display:none!important}
+.mon .hero{pointer-events:none;inset:auto auto clamp(40px,8vh,90px) var(--p);width:min(46vw,760px)}.mon .hero form,.mon .hero form *{pointer-events:auto}.mon .toc{z-index:1}.mon .toc span{bottom:4%;left:72%;box-shadow:0 6px 24px rgba(10,14,40,.24)}
+.mon #hf{color:inherit;flex-wrap:wrap}.mon #hf input{color:inherit;border-color:currentColor}.mon #hf .pill{margin-left:6px}#hf .any{min-width:1.6em;width:2.2em}
+.mig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.mig video{width:100%;height:min(86svh,820px);object-fit:cover}.mig>div{padding:60px var(--p);display:grid;gap:22px}
+[data-g] #preus{display:block;min-height:0;padding:clamp(70px,9vw,140px) var(--p) 20px}[data-g] .tri{padding:0}[data-g] .tot2{padding-bottom:20px}
+.dosn.un{max-width:560px}.mic{position:absolute;z-index:3;left:50%;bottom:calc(6% + 58px);translate:-50% 0;border:0;background:none;color:#fff;padding:12px;font:650 15.5px var(--t);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.ms img{background:var(--gris)}
+
+[data-g=comunio]{--ink:#101d47;--sub:#4c5880;--accent:#1f4fc4;--accent2:#173d9b;--gris:#f0f4fd;--rosa:#e6edfc;--ratlla:#d9e2f6;--field:#93a1c8}
+[data-g=comunio] :is(h1,h2,legend,.tri h3 button,.altres li a,.logo){font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}[data-g=comunio] :is(h2,legend){font-size:clamp(46px,6.6vw,108px)}[data-g=comunio] h1{font-size:min(11.4vw,23vh)}[data-g=comunio] .tri h3 button{font-size:clamp(42px,6vw,100px)}
+[data-g=comunio] .mon{background:#d5dff2;color:var(--ink)}[data-g=comunio] .mon .gran{--zona:.5 .12 .46 .82}[data-g=comunio] .pill.rosa{background:var(--accent);color:#fff}[data-g=comunio] #nav:not(.ple){color:var(--ink)}[data-g=comunio] #nav:not(.ple) #cta{background:#fff;color:var(--ink)}
+
+[data-g=bateig]{--ink:#1c3044;--sub:#526679;--accent:#23669b;--accent2:#1a4f7a;--gris:#eff5fa;--rosa:#e4eff8;--ratlla:#d6e3ee;--field:#92a7b9}
+[data-g=bateig] :is(h1,h2,legend,.tri h3 button,.altres li a,.logo){font-family:"Young Serif",serif;font-weight:400;letter-spacing:-.025em;line-height:1.02}[data-g=bateig] h1{font-size:min(6vw,12vh)}[data-g=bateig] :is(h2,legend){font-size:clamp(36px,4.8vw,78px)}[data-g=bateig] .tri h3 button{font-size:clamp(33px,4.2vw,72px)}
+[data-g=bateig] .mon{background:#2f6fae;color:#fff}[data-g=bateig] .mon .gran{--zona:.05 .13 .9 .46;--zonaf:.56 .1 .4 .86}[data-g=bateig] .mon .hero{text-shadow:0 2px 26px rgba(10,30,60,.55)}[data-g=bateig] .mon .pill{text-shadow:none}
+
+[data-g=aniversari]{--ink:#2a1410;--sub:#6f544b;--accent:#c4461a;--accent2:#9f3512;--gris:#fbf4ee;--rosa:#f8ebe1;--ratlla:#eddfd4;--field:#b59d90}
+[data-g=aniversari] :is(h1,h2,legend,.tri h3 button,.altres li a,.logo){font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:-.055em;line-height:1}[data-g=aniversari] h1{font-size:min(5.7vw,11vh)}[data-g=aniversari] :is(h2,legend){font-size:clamp(30px,4vw,64px)}[data-g=aniversari] .tri h3 button{font-size:clamp(24px,3.5vw,58px)}[data-g=aniversari] .logo{font-size:20px}[data-g=aniversari] .altres li a{font-size:clamp(28px,4.4vw,72px)}
+[data-g=aniversari] .mon{background:#0d0a0c;color:#fff3e2}[data-g=aniversari] .mon .gran{--zona:.46 .06 .52 .9}[data-g=aniversari] .mig{background:#0d0a0c;color:#fff3e2}[data-g=aniversari] .mig .lead{color:#dcc9ba}
+
+@media(max-width:900px){.mon .hero{width:auto;right:20px;left:20px;bottom:24px}.mon .hero .lead{margin:10px 0 12px}.mon #hf{gap:8px 12px}.mon #hf .pill{margin:4px 0 0}.mon .toc span{left:50%;bottom:auto;top:56%}.mig{grid-template-columns:minmax(0,1fr)}.mig video{height:62svh}.mig>div{padding:40px 20px 56px}
+[data-g=comunio] h1{font-size:min(17vw,10svh)}[data-g=comunio] .mon .gran{--zona:.1 .09 .8 .5}[data-g=bateig] h1{font-size:min(10.6vw,7svh)}[data-g=bateig] .mon .gran{--zona:.06 .1 .88 .47;--zonaf:.1 .09 .8 .5}[data-g=aniversari] h1{font-size:min(9.6vw,6.4svh)}[data-g=aniversari] .mon .gran{--zona:.02 .08 .96 .52}[data-g] #preus{padding:70px 20px 10px}
+[data-g=bateig] .mon::after{display:block!important;content:"";position:absolute;inset:55% 0 0;height:auto;background:linear-gradient(transparent,rgba(18,48,82,.88) 38%);pointer-events:none}.mon .hero{z-index:2}}
+[data-g=comunio] .mon .hero,[data-g=comunio] .mon .hero :is(h1,.lead,form,span,input){color:var(--ink)}[data-g=comunio] .mon .pill.rosa{color:#fff}
+@media(max-width:900px){.mon .gran{height:100%}.mon .toc span{top:58%}}
+@media(max-width:900px){[data-g=bateig] #top.mon::after{inset:63% 0 0;height:auto;background:linear-gradient(transparent,rgba(16,44,78,.9) 42%)}
+.mon .toc{z-index:3}[data-g=comunio] h1{font-size:min(15.5vw,8.6svh)}[data-g=comunio] .mon .gran{--zona:.12 .09 .76 .4}[data-g=comunio] .mon .toc span{top:50.5%}}
+[data-g=comunio]{--fosc:#b9c9ea}[data-g=bateig]{--fosc:#245a92}[data-g=aniversari]{--fosc:#000}

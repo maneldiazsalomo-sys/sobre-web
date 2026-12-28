@@ -7,7 +7,7 @@ const TXT = {
   en: { cal: 'Add to calendar', cp: 'Copy', ok: 'Copied', info: ['Good to know', 'What to wear', 'Getting there', 'Where to stay', 'Gift'], inv: 'We are getting married and want you there', at: 'at', save: 'Save the date', saveEnd: 'Time and place to follow soon', thx: 'Thank you for coming', thxEnd: 'We had a wonderful time with you', seal: 'Tap the seal', box: 'Tap the box', left: 'Countdown', d: 'days', h: 'hours', m: 'minutes', where: 'Where', map: 'Open the map', prog: 'The day', pics: 'Us', rsvp: 'Will you be there?', yes: 'I\'ll be there', no: 'I can\'t', how: 'How many of you?', name: 'Your name', send: 'Reply on WhatsApp', wait: 'This would open the couple\'s WhatsApp.', msgY: (n, q) => `Hi! It's ${n}. We'll be there: ${q} of us.`, msgY1: n => `Hi! It's ${n}. I'll be there!`, msgN: n => `Hi! It's ${n}. I can't make it, but I'm sending a hug.` },
   fr: { cal: 'Ajouter au calendrier', cp: 'Copier', ok: 'Copié', info: ['Bon à savoir', 'Tenue', 'Comment venir', 'Où dormir', 'Cadeau'], inv: 'Nous nous marions et vous attendons', at: 'à', save: 'Réservez la date', saveEnd: 'L\'heure et le lieu suivront bientôt', thx: 'Merci d\'être venus', thxEnd: 'Nous avons passé un très beau moment avec vous', seal: 'Touchez le sceau', box: 'Touchez la boîte', left: 'Compte à rebours', d: 'jours', h: 'heures', m: 'minutes', where: 'Le lieu', map: 'Ouvrir le plan', prog: 'La journée', pics: 'Nous', rsvp: 'Serez-vous là ?', yes: 'Je serai là', no: 'Je ne peux pas', how: 'Combien serez-vous ?', name: 'Votre nom', send: 'Répondre sur WhatsApp', wait: 'Ici s\'ouvrirait le WhatsApp du couple.', msgY: (n, q) => `Bonjour ! C'est ${n}. Nous serons là : ${q} personnes.`, msgY1: n => `Bonjour ! C'est ${n}. Je serai là !`, msgN: n => `Bonjour ! C'est ${n}. Je ne pourrai pas venir, mais je vous embrasse.` },
 };
-if (UN) for (const [l, [f, w]] of Object.entries({ ca: ['Fotos', 'Aquí s\'obriria el WhatsApp de la família.'], es: ['Fotos', 'Aquí se abriría el WhatsApp de la familia.'], en: ['Photos', 'This would open the family\'s WhatsApp.'], fr: ['Photos', 'Ici s\'ouvrirait le WhatsApp de la famille.'] })) { Object.assign(TXT[l], { pics: f, wait: w }); TXT[l].info[3] = CANVIS[l]; }
+if (UN) for (const [l, [f, w]] of Object.entries({ ca: ['Fotos', 'Aquí s\'obriria el WhatsApp de la família.'], es: ['Fotos', 'Aquí se abriría el WhatsApp de la familia.'], en: ['Photos', 'This would open the family\'s WhatsApp.'], fr: ['Photos', 'Ici s\'ouvrirait le WhatsApp de la famille.'] })) { Object.assign(TXT[l], { pics: f, wait: w }); TXT[l].info[3] = CANVIS[l]; TXT[l].seal = TXT[l].box = OBRE[l]; }
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -59,20 +59,20 @@ function Stage(box) {
 }
 
 // Un fitxer de calendari normal, fet al mateix mòbil
-async function calendari(s, kind) { const x = t => String(t || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n'), d = s.day.replace(/-/g, ''), h = kind === 'inv' && s.hour, t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sobre//CA', 'BEGIN:VEVENT', `UID:${d}-${encodeURIComponent(s.n1 + s.n2)}@sobre`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, h ? `DTSTART:${d}T${s.hour.replace(':', '')}00` : `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${x(els(s, '+'))}`, ...(kind === 'inv' ? [`LOCATION:${x([s.where, s.addr].filter(Boolean).join(', '))}`] : []), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'), b = new Blob([t], { type: 'text/calendar' }); try { const q = window.claude?.use ? await claude.use('downloads') : null; if (q) return await q.save({ filename: 'invitacio.ics', data: b }); } catch { return; } const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'invitacio.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
+async function calendari(s, kind) { const x = t => String(t || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n'), d = s.day.replace(/-/g, ''), h = kind === 'inv' && s.hour, t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brindelia//CA', 'BEGIN:VEVENT', `UID:${d}-${encodeURIComponent(s.n1 + s.n2)}@sobre`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, h ? `DTSTART:${d}T${s.hour.replace(':', '')}00` : `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${x(els(s, '+'))}`, ...(kind === 'inv' ? [`LOCATION:${x([s.where, s.addr].filter(Boolean).join(', '))}`] : []), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'), b = new Blob([t], { type: 'text/calendar' }); try { const q = window.claude?.use ? await claude.use('downloads') : null; if (q) return await q.save({ filename: 'invitacio.ics', data: b }); } catch { return; } const a = el('a'); a.href = URL.createObjectURL(b); a.download = 'invitacio.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
 const phoneIntl = p => { let d = (p || '').replace(/[^\d+]/g, ''); if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2); else if (d.length === 9) d = '34' + d; return /^\d{10,15}$/.test(d) ? d : ''; };
 
 // Invitació completa dins de `root`. s = dades, photos = [dataURL]
 function Invite(root) {
   root.classList.add('inv');
   const st = el('div', 'st'), hit = el('button', 'hit'), hint = el('span'), lg = el('div', 'lg'), body = el('div');
-  hit.type = 'button'; hit.append(hint); root.append(st, body); const stage = Stage(st); st.append(hit, lg);
+  hit.type = 'button'; hit.append(hint); root.append(st, body); let mic = null; const stage = (UN ? Escena : Stage)(st); st.append(hit, lg);
   let s, kind, photos = [], lang = 'ca', tick, rs = { yes: true, q: 2, name: '' };
   const o = { stage,
     render(state, k = 'inv', ph = []) {
-      s = state; kind = k; photos = ph; stage.set(s.m, s.c); const ls = s.m === 'cofre' ? s.langs : [s.langs[0]]; if (!ls.includes(lang)) lang = ls[0];
+      s = state; kind = k; photos = ph; if (stage.fotos) { stage.fotos.length = 0; stage.fotos.push(...ph); } stage.set(s.m, s.c); const ls = s.m === 'cofre' ? s.langs : [s.langs[0]]; if (!ls.includes(lang)) lang = ls[0];
       const L = TXT[lang], cl = s.m === 'targeta' ? COL.olivera[1] : hexDe(s.c); root.lang = lang; root.style.setProperty('--accent', fosc(cl)); root.style.setProperty('--rosa', `color-mix(in srgb,${cl} 34%,#fff)`); root.style.setProperty('--mira', `color-mix(in srgb,${cl} 20%,#fff)`); stage.text(s, lang, kind);
-      { const h = s.m === 'cofre' ? L.box : L.seal, per = (s.per || '').trim(); hint.textContent = per ? `${per}, ${h[0].toLowerCase()}${h.slice(1)}` : h; if (per && !rs.name) rs.name = per; }
+      if (mic) mic.textContent = BUFA[lang][0]; { const h = s.m === 'cofre' ? L.box : L.seal, per = (s.per || '').trim(); hint.textContent = per ? `${per}, ${h[0].toLowerCase()}${h.slice(1)}` : h; if (per && !rs.name) rs.name = per; }
       lg.replaceChildren(...(ls.length > 1 ? ls.map(x => { const b = el('button', '', x.toUpperCase()); b.type = 'button'; b.ariaPressed = x === lang; b.ariaLabel = LANGS[x]; b.onclick = () => { lang = x; o.render(s, kind, photos); }; return b; }) : [])); lg.hidden = ls.length < 2;
       clearInterval(tick); body.replaceChildren(); const sec = (cls, title) => { const e = el('section', cls); if (title) e.append(el('h4', '', title)); body.append(e); return e; };
       const paid = s.m !== 'targeta', full = s.m === 'cofre';
@@ -92,14 +92,19 @@ function Invite(root) {
         if (full && photos.length) { const e = sec('ph', L.pics), g = el('div', 'fo'); for (const p of photos) { const i = el('img'); i.src = p; i.alt = ''; g.append(i); } e.append(g); }
         if (paid) rsvp(sec('rs', L.rsvp), L);
       }
-      if (!paid) { const b = el('div', 'by'); const a = el('a', '', 'Feta amb Sobre'); a.href = Enllac.arrel; a.target = '_blank'; a.rel = 'noopener'; b.append(a); body.append(b); }
+      if (!paid) { const b = el('div', 'by'); const a = el('a', '', 'Feta amb Brindelia'); a.href = Enllac.arrel; a.target = '_blank'; a.rel = 'noopener'; b.append(a); body.append(b); }
       root.classList.toggle('free', !paid);
     },
-    closed() { stage.closed(); hit.hidden = !stage.moves; },
-    open(wait = 0) { hit.hidden = true; stage.play(wait); },
-    done() { hit.hidden = true; stage.done(); },
-    destroy() { clearInterval(tick); stage.destroy(); root.replaceChildren(); } };
+    closed() { stage.closed(); hit.hidden = !stage.moves; if (mic) mic.hidden = hit.hidden; },
+    open(wait = 0) { hit.hidden = true; if (mic) mic.hidden = true; calla(); stage.play(wait); },
+    done() { hit.hidden = true; if (mic) mic.hidden = true; calla(); stage.done(); },
+    destroy() { calla(); clearInterval(tick); stage.destroy(); root.replaceChildren(); } };
   hit.onclick = () => o.open();
+  // Als altres mons també s'hi pot passar el dit: estripar, estirar o apagar espelmes
+  if (UN) { let d = null; hit.style.touchAction = 'pan-y'; hit.onpointerdown = e => { d = [e.clientX, e.clientY, 0]; try { hit.setPointerCapture(e.pointerId); } catch {} }; hit.onpointermove = e => { if (!d && FESTA !== 'aniversari') return; const r = hit.getBoundingClientRect(), a = d || [e.clientX, e.clientY, 0], dx = (e.clientX - a[0]) / r.width; if (d) d = [e.clientX, e.clientY, d[2] + Math.abs(dx)]; if (d && stage.arrossega((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, dx)) { d = null; o.open(); } }; hit.onpointerup = hit.onpointercancel = () => { const m = d?.[2]; d = null; if (m > .04) { hit.onclick = null; setTimeout(() => hit.onclick = () => o.open(), 60); } }; }
+  // Bufar de debò: el micròfon només mesura la força del buf. No es grava ni s'envia res.
+  let so = null; function calla() { so?.getTracks().forEach(t => t.stop()); so?.ctx?.close(); so = null; }
+  if (FESTA === 'aniversari' && navigator.mediaDevices?.getUserMedia && !CALM) { mic = el('button', 'mic', ''); mic.type = 'button'; mic.hidden = hit.hidden; st.append(mic); mic.onclick = async () => { const L = BUFA[lang]; try { so = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); const x = so.ctx = new AudioContext(), a = x.createAnalyser(), B = new Float32Array(1024), S = so; a.fftSize = 1024; x.createMediaStreamSource(S).connect(a); mic.textContent = L[1]; const mira = () => { if (so !== S) return; a.getFloatTimeDomainData(B); const v = Math.sqrt(B.reduce((q, y) => q + y * y, 0) / B.length); if (v > .09 && stage.bufa(Math.min(.09, v * .16))) return o.open(); requestAnimationFrame(mira); }; mira(); } catch { mic.textContent = L[2]; } }; }
   function rsvp(e, L) {
     const yn = el('div', 'yn'), y = el('button', '', L.yes), n = el('button', '', L.no), qt = el('div', 'qt'), less = el('button', '', '−'), more = el('button', '', '+'), q = el('span'), name = el('input'), send = el('a', 'b', L.send), note = el('p', 'nt');
     for (const b of [y, n, less, more]) b.type = 'button'; less.ariaLabel = '−1'; more.ariaLabel = '+1'; name.placeholder = name.ariaLabel = L.name; name.maxLength = 40; name.value = rs.name; note.setAttribute('role', 'status');
