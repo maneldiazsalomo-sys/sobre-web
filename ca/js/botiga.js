@@ -69,7 +69,7 @@ if (!UN && $('gal')) {
 }
 
 /* els dos vídeos a sang: només corren quan es veuen, i es poden aturar */
-for (const c of $$('.sang')) { const v = c.querySelector('video'), b = c.querySelector('.vp'); let vol = !CALM, veu = false; const fa = () => { vol && veu ? v.play().catch(() => {}) : v.pause(); c.classList.toggle('quiet', !vol); b.ariaLabel = vol ? 'Atura el vídeo' : 'Engega el vídeo'; }; b.onclick = () => { vol = !vol; fa(); }; new IntersectionObserver(e => { veu = e[0].isIntersecting; fa(); }, { threshold: .15 }).observe(c); near(c, '900px', () => { v.preload = CALM ? 'none' : 'auto'; }); fa(); }
+for (const c of $$('.sang')) { const v = c.querySelector('video'), b = c.querySelector('.vp'); let vol = !CALM, veu = false; const fa = () => { vol && veu ? v.play().catch(() => {}) : v.pause(); c.classList.toggle('quiet', !vol); b.ariaLabel = vol ? 'Atura el vídeo' : 'Engega el vídeo'; }; b.onclick = () => { vol = !vol; fa(); }; c.style.backgroundImage = `url("${v.poster}")`; new IntersectionObserver(e => { veu = e[0].isIntersecting; fa(); }, { threshold: .15 }).observe(c); near(c, '900px', () => { v.preload = CALM ? 'none' : 'auto'; }); fa(); }
 
 /* preus: els tres models, de costat. En passar-hi, s'obren */
 { $('tri').innerHTML = Object.entries(M).map(([k, m]) => `<article data-k="${k}"><div class="pvis" id="pv-${k}"></div><h3>${m.n}</h3><p class="v">${m.v}</p><p class="preu1">${!VEU ? '' : !m.p ? 'Gratis' : GRATIS ? `<b>Ara gratis</b> Després, ${m.p} €` : `${m.p} €`}</p><a class="pill alt" href="#crea" data-tria="${k}">Fes-la amb ${m.n}</a><ul>${m.t.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
