@@ -1,9 +1,9 @@
 const LLETRES = '"Libre Caslon Text", Baskerville, Georgia, serif', TITOLS = '"Libre Caslon Display", Baskerville, Georgia, serif';
 // Kit per imprimir. Les pàgines es descriuen un sol cop i es dibuixen a pantalla (SVG) i al PDF (jsPDF).
 const KIT_DEF = {
-  menu: 'Per començar: Pa de pagès, tomàquet i oli nou\nPrimer: Amanida de préssec i formatge\nSegon: Xai amb patates al forn\nPostres: Pastís d\'ametlla i figues',
-  seats: 'Taula 1: Marta, Oriol, Júlia, Nil, Aina, Jan\nTaula 2: Carla, Arnau, Berta, Roc, Ona, Marc\nTaula 3: Anna, Biel, Clara, Pol, Rita, Quim\nTaula 4: Emma, Martí, Lola, Bru, Iris, Teo',
-  tables: '4', thanks: 'per ser-hi avui' };
+  menu: 'Para empezar: Pan de pueblo, tomate y aceite nuevo\nPrimero: Ensalada de melocotón y queso\nSegundo: Cordero con patatas al horno\nPostre: Tarta de almendra e higos',
+  seats: 'Mesa 1: Marta, Hugo, Julia, Nico, Aitana, Juan\nMesa 2: Carla, Álvaro, Berta, Rocío, Inés, Marcos\nMesa 3: Ana, Bruno, Clara, Pablo, Rita, Joaquín\nMesa 4: Emma, Martín, Lola, Gael, Iris, Teo',
+  tables: '4', thanks: 'por estar hoy aquí' };
 const kitPages = (() => {
   const INK = '#171a10', OL = '#5f7012', mm = 2.8346, cx = document.createElement('canvas').getContext('2d');
   const width = (t, size, it) => { cx.font = size >= 24 && !it ? `100px ${TITOLS}` : `${it ? 'italic ' : ''}100px ${LLETRES}`; return cx.measureText(t).width / 100 * size / mm; };
@@ -24,17 +24,17 @@ const kitPages = (() => {
     }
     // Números de taula: quatre per full
     const N = Math.max(1, Math.min(40, parseInt(d.tables) || 1));
-    for (let i = 0; i < N; i += 4) { const p = page(i ? `Taules ${i + 1} a ${Math.min(N, i + 4)}` : 'Números de taula', 210, 297); p.extra = i > 0; p.cuts.push([105, 0, 105, 297], [0, 148.5, 210, 148.5]);
-      for (let j = i; j < Math.min(N, i + 4); j++) { const x = 52.5 + (j - i) % 2 * 105, y = 148.5 * ((j - i) >> 1); T(p, 'Taula', x, y + 46, 24, true, OL); T(p, String(j + 1), x, y + 96, 130); } }
+    for (let i = 0; i < N; i += 4) { const p = page(i ? `Mesas ${i + 1} a ${Math.min(N, i + 4)}` : 'Números de mesa', 210, 297); p.extra = i > 0; p.cuts.push([105, 0, 105, 297], [0, 148.5, 210, 148.5]);
+      for (let j = i; j < Math.min(N, i + 4); j++) { const x = 52.5 + (j - i) % 2 * 105, y = 148.5 * ((j - i) >> 1); T(p, 'Mesa', x, y + 46, 24, true, OL); T(p, String(j + 1), x, y + 96, 130); } }
     // Llista de llocs: un full A4 (es pot imprimir en A3)
     const tb = d.seats.split('\n').map(x => x.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return [i > 0 ? l.slice(0, i) : l, i > 0 ? l.slice(i + 1).split(',').map(x => x.trim()).filter(Boolean) : []]; });
-    const s = page('Llista de llocs', 210, 297), cols = tb.length > 6 ? 3 : tb.length > 1 ? 2 : 1, cw = 180 / cols, rowsN = []; T(s, 'On seus?', 105, 42, 64);
+    const s = page('Lista de sitios', 210, 297), cols = tb.length > 6 ? 3 : tb.length > 1 ? 2 : 1, cw = 180 / cols, rowsN = []; T(s, '¿Dónde te sientas?', 105, 42, 64);
     for (let i = 0; i < tb.length; i += cols) rowsN.push(tb.slice(i, i + cols));
     const hs = rowsN.map(r => 10 + Math.max(...r.map(t => t[1].length)) * 7.2 + 12), k = Math.min(1.15, 226 / Math.max(hs.reduce((a, b) => a + b, 0), 1)); let y = 62;
     rowsN.forEach((r, ri) => { r.forEach(([a, l], ci) => { const x = 105 - r.length * cw / 2 + cw * (ci + .5); T(s, a, x, y, fit(a, 19 * k, cw - 6, true), true, OL); l.forEach((n, i) => T(s, n, x, y + (10 + i * 7.2) * k, fit(n, 14 * k, cw - 6))); }); y += hs[ri] * k; });
     // Gràcies: quatre A6 per full
-    const g = page('Gràcies', 210, 297); g.cuts.push([105, 0, 105, 297], [0, 148.5, 210, 148.5]);
-    for (const x of [52.5, 157.5]) for (const y0 of [0, 148.5]) { T(g, 'Gràcies', x, y0 + 68, fit('Gràcies', 60, 88)); T(g, d.thanks, x, y0 + 82, fit(d.thanks, 17, 90, true), true, OL); T(g, names, x, y0 + 130, fit(names, 12, 86)); }
+    const g = page('Gracias', 210, 297); g.cuts.push([105, 0, 105, 297], [0, 148.5, 210, 148.5]);
+    for (const x of [52.5, 157.5]) for (const y0 of [0, 148.5]) { T(g, 'Gracias', x, y0 + 68, fit('Gracias', 60, 88)); T(g, d.thanks, x, y0 + 82, fit(d.thanks, 17, 90, true), true, OL); T(g, names, x, y0 + 130, fit(names, 12, 86)); }
     return pages;
   };
 })();
@@ -45,7 +45,7 @@ const script = src => new Promise((r, j) => { if (document.querySelector(`script
 async function kitPdf(d) {
   await Promise.all([script(CAMI + 'js/jspdf.umd.min.js'), script(CAMI + 'js/lletra.js')]);
   const ps = kitPages(d), o = p => p.w > p.h ? 'landscape' : 'portrait', doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: o(ps[0]) });
-  doc.addFileToVFS('n.ttf', LLETRA.n); doc.addFont('n.ttf', 'Bod', 'normal'); doc.addFileToVFS('i.ttf', LLETRA.i); doc.addFont('i.ttf', 'Bod', 'italic'); doc.addFileToVFS('b.ttf', LLETRA.b); doc.addFont('b.ttf', 'Bod', 'bold'); doc.setProperties({ title: 'Kit per imprimir' });
+  doc.addFileToVFS('n.ttf', LLETRA.n); doc.addFont('n.ttf', 'Bod', 'normal'); doc.addFileToVFS('i.ttf', LLETRA.i); doc.addFont('i.ttf', 'Bod', 'italic'); doc.addFileToVFS('b.ttf', LLETRA.b); doc.addFont('b.ttf', 'Bod', 'bold'); doc.setProperties({ title: 'Kit para imprimir' });
   ps.forEach((p, i) => { if (i) doc.addPage('a4', o(p)); doc.setDrawColor(205); doc.setLineWidth(.15); doc.setLineDashPattern([2, 2], 0); for (const c of p.cuts) doc.line(...c);
     for (const t of p.items) { doc.setFont('Bod', t.it ? 'italic' : t.size >= 24 ? 'bold' : 'normal'); doc.setFontSize(t.size); doc.setTextColor(t.col); doc.text(t.t, t.x, t.y, { align: 'center' }); } });
   return doc.output('blob');

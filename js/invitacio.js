@@ -1,6 +1,6 @@
 // La invitació que veu el convidat: escena que s'obre i, a sota, els detalls.
 // No desa ni envia res: la confirmació obre el WhatsApp de la parella.
-const LANGS = { ca: 'Català', es: 'Castellà', en: 'Anglès', fr: 'Francès' };
+const LANGS = { ca: 'Catalán', es: 'Castellano', en: 'Inglés', fr: 'Francés' };
 const TXT = {
   ca: { cal: 'Apunta-t\'ho al calendari', cp: 'Copia', ok: 'Copiat', info: ['Bo de saber', 'Com vestir‑se', 'Com arribar-hi', 'On dormir', 'Regal'], inv: 'Ens casem i volem que hi siguis', at: 'a les', save: 'Reserva la data', saveEnd: 'Aviat et direm l\'hora i el lloc', thx: 'Gràcies per ser-hi', thxEnd: 'Ens ho vam passar molt bé amb vosaltres', seal: 'Toca el segell', box: 'Toca la capsa', left: 'Compte enrere', d: 'dies', h: 'hores', m: 'minuts', where: 'On és', map: 'Obre el mapa', prog: 'El dia', pics: 'Nosaltres', rsvp: 'Hi seràs?', yes: 'Hi seré', no: 'No puc', how: 'Quants sou?', name: 'El teu nom', send: 'Respon per WhatsApp', wait: 'Aquí s\'obriria el WhatsApp de la parella.', msgY: (n, q) => `Hola! Soc ${n}. Hi serem: som ${q}.`, msgY1: n => `Hola! Soc ${n}. Hi seré!`, msgN: n => `Hola! Soc ${n}. No podré venir, però us envio una abraçada.` },
   es: { cal: 'Apúntatelo en el calendario', cp: 'Copia', ok: 'Copiado', info: ['Bueno es saberlo', 'Cómo vestirse', 'Cómo llegar', 'Dónde dormir', 'Regalo'], inv: 'Nos casamos y queremos que estés', at: 'a las', save: 'Reserva la fecha', saveEnd: 'Pronto te diremos la hora y el lugar', thx: 'Gracias por venir', thxEnd: 'Lo pasamos muy bien con vosotros', seal: 'Toca el sello', box: 'Toca la caja', left: 'Cuenta atrás', d: 'días', h: 'horas', m: 'minutos', where: 'Dónde es', map: 'Abre el mapa', prog: 'El día', pics: 'Nosotros', rsvp: '¿Vendrás?', yes: 'Allí estaré', no: 'No puedo', how: '¿Cuántos sois?', name: 'Tu nombre', send: 'Responde por WhatsApp', wait: 'Aquí se abriría el WhatsApp de la pareja.', msgY: (n, q) => `¡Hola! Soy ${n}. Iremos: somos ${q}.`, msgY1: n => `¡Hola! Soy ${n}. ¡Allí estaré!`, msgN: n => `¡Hola! Soy ${n}. No podré ir, pero os mando un abrazo.` },
@@ -21,7 +21,7 @@ function Face() {
   sg.setAttribute('viewBox', '0 0 600 220'); sg.classList.add('sg'); pa.setAttribute('pathLength', '1'); sg.append(pa); nm.append(a, el('i', '', 'i'), z); tx.append(top, nm, dt, end); cd.append(tx, sg);
   return { cd, text(s, lang, kind = 'inv') {
     const L = TXT[lang], paid = s.m !== 'targeta', own = paid && kind === 'inv' && lang === s.langs[0] && (s.say || '').trim();
-    const sol = UN && !(s.n2 || '').trim(); nm.classList.toggle('sol', sol); a.textContent = s.n1 || '·'; z.textContent = sol ? '' : s.n2 || '·'; nm.children[1].textContent = s.i && s.i !== 'i' ? s.i : { ca: 'i', es: 'y', fr: 'et', en: '&' }[lang]; cd.style.color = paid && esHex(s.t || '') ? fosc(s.t, 4.5, '#e9e4d2') : ''; cd.dataset.m = s.m; cd.dataset.l = s.l || 'anglesa';
+    const sol = UN && !(s.n2 || '').trim(); nm.classList.toggle('sol', sol); a.textContent = s.n1 || '·'; z.textContent = sol ? '' : s.n2 || '·'; nm.children[1].textContent = s.i && s.i !== 'i' ? s.i : I[lang](s.n2); cd.style.color = paid && esHex(s.t || '') ? fosc(s.t, 4.5, '#e9e4d2') : ''; cd.dataset.m = s.m; cd.dataset.l = s.l || 'anglesa';
     const n = Math.max((s.n1 || '').length, (s.n2 || '').length, 3); cd.style.setProperty('--n', Math.min(1, 7 / n));
     top.textContent = kind === 'save' ? L.save : kind === 'thx' ? L.thx : own || deSempre(s, lang); top.style.setProperty('--k', Math.min(1, Math.sqrt(34 / Math.max(34, top.textContent.length))));
     dt.textContent = (s.d === 'xifres' && parseDay(s.day) ? s.day.split('-').reverse().join(' · ') : longDate(s.day, lang)) + (kind === 'inv' && s.hour ? `, ${L.at} ${s.hour}` : '');
@@ -92,7 +92,7 @@ function Invite(root) {
         if (full && photos.length) { const e = sec('ph', L.pics), g = el('div', 'fo'); for (const p of photos) { const i = el('img'); i.src = p; i.alt = ''; g.append(i); } e.append(g); }
         if (paid) rsvp(sec('rs', L.rsvp), L);
       }
-      if (!paid) { const b = el('div', 'by'); const a = el('a', '', 'Feta amb Brindelia'); a.href = Enllac.arrel; a.target = '_blank'; a.rel = 'noopener'; b.append(a); body.append(b); }
+      if (!paid || (s.marca ?? CONFIG.gratis.actiu)) { const b = el('div', 'by'); const a = el('a', '', 'Hecha con Brindelia'); a.href = Enllac.arrel + '?de=peu'; a.target = '_blank'; a.rel = 'noopener'; b.append(a); body.append(b); }
       root.classList.toggle('free', !paid);
     },
     closed() { stage.closed(); hit.hidden = !stage.moves; if (mic) mic.hidden = hit.hidden; },
