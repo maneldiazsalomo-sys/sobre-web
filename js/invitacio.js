@@ -90,7 +90,7 @@ function Invite(root) {
         if (full && photos.length) { const e = sec('ph', L.pics), g = el('div', 'fo'); for (const p of photos) { const i = el('img'); i.src = p; i.alt = ''; g.append(i); } e.append(g); }
         if (paid) rsvp(sec('rs', L.rsvp), L);
       }
-      if (!paid) { const b = el('div', 'by'); b.append('Feta amb ', el('b', '', 'Sobre')); body.append(b); }
+      if (!paid) { const b = el('div', 'by'); const a = el('a', '', 'Feta amb Sobre'); a.href = Enllac.arrel; a.target = '_blank'; a.rel = 'noopener'; b.append(a); body.append(b); }
       root.classList.toggle('free', !paid);
     },
     closed() { stage.closed(); hit.hidden = !stage.moves; },

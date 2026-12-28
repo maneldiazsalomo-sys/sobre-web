@@ -1,0 +1,6 @@
+# Tothom hi pot entrar, també OAI-SearchBot, PerplexityBot, Claude-SearchBot i Bingbot.
+# Les invitacions de les parelles NO es bloquegen aquí: porten noindex, i WhatsApp n'ha de poder llegir la previsualització.
+User-agent: *
+Allow: /
+
+Sitemap: https://maneldiazsalomo-sys.github.io/sobre-web/sitemap.xml

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quan s'envien les invitacions de casament? Calculeu-ho</title>
+<meta name="description" content="Entre tres i quatre mesos abans. Poseu la data del casament i us diem quin dia avisar, enviar la invitació, recordar-la i tancar la llista.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maneldiazsalomo-sys.github.io/sobre-web/quan-enviar-invitacions-casament/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sobre"><meta property="og:locale" content="ca_ES"><meta property="og:url" content="https://maneldiazsalomo-sys.github.io/sobre-web/quan-enviar-invitacions-casament/">
+<meta property="og:title" content="Quan s'envien les invitacions de casament? Calculeu-ho"><meta property="og:description" content="Entre tres i quatre mesos abans. Poseu la data del casament i us diem quin dia avisar, enviar la invitació, recordar-la i tancar la llista.">
+<meta property="og:image" content="https://maneldiazsalomo-sys.github.io/sobre-web/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maneldiazsalomo-sys.github.io/sobre-web/#marca","name":"Sobre","url":"https://maneldiazsalomo-sys.github.io/sobre-web/"},{"@type":"Article","headline":"Quan s'envien les invitacions de casament? Calculeu-ho","description":"Entre tres i quatre mesos abans. Poseu la data del casament i us diem quin dia avisar, enviar la invitació, recordar-la i tancar la llista.","inLanguage":"ca","dateModified":"2026-12-28","mainEntityOfPage":"https://maneldiazsalomo-sys.github.io/sobre-web/quan-enviar-invitacions-casament/","image":"https://maneldiazsalomo-sys.github.io/sobre-web/img/og.jpg","author":{"@id":"https://maneldiazsalomo-sys.github.io/sobre-web/#marca"},"publisher":{"@id":"https://maneldiazsalomo-sys.github.io/sobre-web/#marca"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sobre","item":"https://maneldiazsalomo-sys.github.io/sobre-web/"},{"@type":"ListItem","position":2,"name":"Quan enviar-les","item":"https://maneldiazsalomo-sys.github.io/sobre-web/quan-enviar-invitacions-casament/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/guia.css"></head><body>
+<nav id="nav" class="ple"><a class="logo" href="../">Sobre</a><a class="pill" href="../#crea" id="cta">Fes la teva</a></nav>
+<main class="guia"><p class="data">Revisat el <time datetime="2026-12-28">28 de desembre del 2026</time></p>
+<h1>Quan s'envien les invitacions de casament?</h1>
+<p class="lead">Entre tres i quatre mesos abans. Si molta gent ha de viatjar o us caseu a l'agost, aviseu de la data entre vuit i dotze mesos abans.</p>
+<form id="calc"><label for="cd">Quin dia us caseu?</label><input id="cd" type="date" value="2027-06-19"></form>
+<div class="tw"><table id="ct"><thead><tr><th scope="col">Què</th><th scope="col">Quan</th><th scope="col">Si us caseu el <span id="cq">19 de juny del 2027</span></th></tr></thead><tbody>
+<tr data-m="-10"><th scope="row">Avisar de la data</th><td>10 mesos abans</td><td>19 d'agost del 2026</td></tr>
+<tr data-m="-4"><th scope="row">Enviar la invitació</th><td>4 mesos abans</td><td>19 de febrer del 2027</td></tr>
+<tr data-d="-42"><th scope="row">Recordar-ho a qui no ha contestat</th><td>6 setmanes abans</td><td>8 de maig del 2027</td></tr>
+<tr data-d="-28"><th scope="row">Tancar la llista</th><td>4 setmanes abans</td><td>22 de maig del 2027</td></tr>
+<tr data-d="-3"><th scope="row">Últim avís, amb l'autobús i l'hora</th><td>3 dies abans</td><td>16 de juny del 2027</td></tr></tbody></table></div>
+<p id="cv" role="status"></p>
+<h2>D'on surten aquests terminis</h2>
+<p>Els tres o quatre mesos són els que recomana <a href="https://www.bodas.net/articulos/invitaciones-de-boda-electronicas--c824">Bodas.net</a> per a les invitacions digitals. La resta és la nostra proposta. Mana el restaurant: pregunteu-li quin dia vol el número final i tanqueu la llista una setmana abans.</p>
+<h2>I si ja feu tard?</h2>
+<p>Una invitació digital no ha de passar per la impremta ni per correus: la podeu fer i enviar el mateix dia. Si falten menys de dos mesos, salteu-vos l'avís de la data, truqueu primer a qui ha de viatjar i demaneu resposta en dues setmanes.</p>
+<h2>I si no sabeu l'hora?</h2>
+<p>Envieu-la igualment si l'enllaç es pot canviar després. Poseu «a la tarda» i, quan tingueu l'hora, corregiu-la. Amb una foto o un PDF això no es pot fer: hauríeu de tornar-la a enviar.</p>
+<script>
+{ const $ = i => document.getElementById(i), f = d => new Intl.DateTimeFormat('ca', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  $('calc').onsubmit = e => e.preventDefault();
+  $('cd').oninput = () => { const [y, m, d] = $('cd').value.split('-').map(Number); if (!d || y < 2000) return; const b = new Date(y, m - 1, d), avui = new Date(); avui.setHours(0, 0, 0, 0); $('cq').textContent = f(b);
+    let tard = 0; document.querySelectorAll('#ct tbody tr').forEach(r => { let x; if (r.dataset.m) { const t = m - 1 + +r.dataset.m; x = new Date(y, t, Math.min(d, new Date(y, t + 1, 0).getDate())); } else x = new Date(y, m - 1, d + +r.dataset.d); if (x < avui) tard++; r.lastElementChild.textContent = f(x) + (x < avui ? ' (ja ha passat)' : ''); });
+    $('cv').textContent = b < avui ? 'Aquest dia ja ha passat.' : tard > 1 ? 'Aneu justos, però hi sou a temps: envieu-la aquesta setmana.' : ''; };
+  $('cd').oninput(); }
+</script>
+<div class="fi"><h2>Feu la vostra i mireu com queda.</h2><p>La veieu sencera abans de pagar, i la Targeta és gratis.</p><a class="pill" href="../#crea">Fes la teva</a></div></main>
+<footer><nav class="guies" aria-label="Guies"><a href="../invitacions-casament-whatsapp/">Enviar-la per WhatsApp</a><a href="../preu-invitacio-casament-digital/">Quant costa</a><a href="../quan-enviar-invitacions-casament/">Quan enviar-les</a><a href="../textos-invitacio-casament/">Textos en català</a></nav><p>Sobre fa invitacions digitals. No enviem res per correu postal.</p><p>Web de mostra. El nom, els preus i les condicions són provisionals i encara no es pot comprar res.</p></footer></body></html>
