@@ -1,0 +1,19 @@
+name: Comprova la clau de Cloudflare
+on:
+  push:
+    branches: [comprova-clau]
+permissions: {}
+jobs:
+  clau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          K: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          [ -n "$K" ] || { echo "NO HI ES"; exit 0; }
+          v() { curl -s -H "Authorization: Bearer $K" "https://api.cloudflare.com/client/v4$1"; }
+          echo "ESTAT $(v /user/tokens/verify | jq -r '.result.status // .errors[0].message')"
+          v '/accounts?per_page=50' > /tmp/c; echo "COMPTES $(jq '.result | length' /tmp/c)"
+          A=$(jq -r '.result[0].id // empty' /tmp/c); [ -n "$A" ] || exit 0
+          for p in d1/database storage/kv/namespaces workers/scripts workers/subdomain; do echo "PERMIS $p $(v "/accounts/$A/$p" | jq -r '.success')"; done
