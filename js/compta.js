@@ -1,0 +1,7 @@
+// Comptadors sense saber qui és ningú: només sumes per dia. L'origen surt de ?de=instagram o, si no n'hi ha, de la web d'on vénen; només s'envia la paraula de la llista.
+const ORIGENS = { instagram: 1, tiktok: 1, pinterest: /(^|\.)pinterest\./, quora: 1, facebook: 1, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, whatsapp: 1, google: /(^|\.)google\./, bing: 1, ia: /(^|\.)(chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/ };
+const origen = () => { const d = new URLSearchParams(location.search).get('de'); if (d === 'peu' || ORIGENS[d]) return d; let h = ''; try { h = document.referrer && new URL(document.referrer).hostname; } catch {} if (!h) return 'directe'; if (h === location.hostname) return '';
+  return ['ia', ...Object.keys(ORIGENS)].find(k => ORIGENS[k] === 1 ? new RegExp(`(^|\\.)${k}\\.com$`).test(h) : ORIGENS[k].test(h)) || 'altres'; };
+const compta = (que, o) => { if (typeof CONFIG !== 'undefined' && !CONFIG.servidor) return; const h = document.documentElement; try { navigator.sendBeacon('/api/c', `${que}:${h.lang === 'es' ? 'es' : 'ca'}/${h.dataset.g || 'boda'}${o ? '/' + o : ''}`); } catch {} };
+// Una visita és una entrada des de fora; anar d'una pàgina a l'altra només suma pàgines. ?de= es treu de la barra perquè no es reenviï.
+const entra = () => { const o = origen(); if (o === 'peu') compta('peu'); if (o) compta('visita', o); compta('pagina'); if (/[?&]de=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); };

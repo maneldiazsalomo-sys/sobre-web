@@ -5,8 +5,6 @@ const WEB = document.documentElement.lang === 'es' ? 'es' : 'ca', CARPETA = { es
 // «y» es torna «e» davant del so i: Laia e Inés
 const I = { ca: () => 'i', es: n => /^(i|hi(?!e))/i.test((n || '').trim().normalize('NFD')) ? 'e' : 'y', en: () => '&', fr: () => 'et' };
 const els = (o, i) => [o.n1, o.n2].map(x => (x || '').trim()).filter(Boolean).join(` ${i || I[WEB](o.n2)} `);
-// Compta visites i obertures sense dir qui és: només si la web té servidor
-const compta = que => { if (CONFIG.servidor) try { navigator.sendBeacon('/api/c', `${que}:${WEB}/${FESTA}`); } catch {} };
 const FRASE = {
   comunio: { ca: ['Faig la primera comunió i vull que hi siguis', 'Fem la primera comunió i volem que hi siguis'], es: ['Hago la primera comunión y quiero que estés', 'Hacemos la primera comunión y queremos que estés'], en: ['I\'m making my First Communion and want you there', 'We\'re making our First Communion and want you there'], fr: ['Je fais ma première communion et je vous attends', 'Nous faisons notre première communion et vous attendons'] },
   bateig: { ca: ['Em bategen i vull que hi siguis', 'Ens bategen i volem que hi siguis'], es: ['Me bautizan y quiero que estés', 'Nos bautizan y queremos que estés'], en: ['I\'m being christened and want you there', 'We\'re being christened and want you there'], fr: ['On me baptise et je vous attends', 'On nous baptise et nous vous attendons'] },

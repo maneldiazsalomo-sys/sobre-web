@@ -140,3 +140,5 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-he
 .lng{text-underline-offset:4px}#nav .lng{font-weight:600;font-size:15px;text-decoration:none;padding:10px 12px;opacity:.85}#nav .lng:hover{text-decoration:underline}@media(max-width:1180px){#nav .lng{display:none}}
 body.conv{margin:0;background:var(--fosc,#1d1a17)}body.conv #conv{width:100%}
 #payc .fd{display:block;margin:0 0 16px}#payc .fd input{display:block;width:100%;border:0;border-bottom:2px solid var(--field);border-radius:0;background:none;font-size:22px;font-weight:700;color:var(--ink);padding:8px 0 10px;outline:0}#payc .fd input:focus{border-color:var(--accent)}
+.cas{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.4;cursor:pointer}.cas input{width:24px;height:24px;margin:0;accent-color:var(--accent)}.cas a{text-underline-offset:3px}
+.lleg{padding:14px 20px 26px;text-align:center;font-size:14px}.lleg a{display:inline-block;padding:10px 8px;color:inherit;text-underline-offset:3px}
