@@ -17,3 +17,4 @@
 @media(max-width:560px){.guia{padding-top:104px}.guia table{font-size:16px}.guia th,.guia td{padding-right:12px}}
 .guia tbody td:nth-child(2){min-width:5.2em}
 #nav:has(+.guia){padding-right:8px}#nav:has(+.guia) #cta{display:inline-flex}
+.guia h1+p:not(.lead){margin-top:26px}
