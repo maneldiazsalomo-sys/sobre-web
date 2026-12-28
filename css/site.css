@@ -129,3 +129,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-he
 #preguntes{padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(70px,8vw,120px)}#preguntes details,#preguntes summary{border-width:1px}
 .nm.sol i,.nm.sol span:last-child{display:none}
 #menu{background:#fff}
+.ls .sep{margin-left:18px}.ls .sep::before{content:"";position:absolute;left:-9px;top:12px;bottom:12px;width:1px;background:currentColor;opacity:.3}
+#mn span{display:none}#menu .gr [aria-current]{color:var(--accent)}
+@media(max-width:1100px){.ls a{padding:10px 12px;font-size:15px}}
+@media(max-width:900px){#mn{display:flex;align-items:center;width:auto;padding:0 48px 0 14px;color:inherit}#mn span{display:block;font:650 15.5px var(--t)}#mn{position:relative}#mn i{position:absolute;right:12px;top:17px}#mn i+i{top:26px}}

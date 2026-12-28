@@ -35,9 +35,9 @@ $('hf').onsubmit = e => { e.preventDefault(); document.activeElement.blur(); gue
 /* barra: la marca segueix el ratolí */
 let pas = () => {};
 { const ls = $$('#ls a'); let ara = '', ob = '';
-  pas = () => { const l = ls.find(x => x.dataset.p === (ob || ara)), p = $('pas'); if (!l || !l.offsetWidth) return p.style.opacity = 0; Object.assign(p.style, { opacity: 1, width: l.offsetWidth + 'px', transform: `translateX(${l.offsetLeft}px)` }); };
+  pas = () => { const l = ls.find(x => x.dataset.p === (ob || ara)) || ls[0].parentNode.querySelector('[aria-current]'), p = $('pas'); if (!l || !l.offsetWidth) return p.style.opacity = 0; Object.assign(p.style, { opacity: 1, width: l.offsetWidth + 'px', transform: `translateX(${l.offsetLeft}px)` }); };
   ls.forEach(l => { l.onpointerenter = e => { if (e.pointerType === 'mouse') { ob = l.dataset.p; pas(); } }; }); $('ls').onpointerleave = () => { ob = ''; pas(); };
-  const on = () => { const y = innerHeight * .4; let k = ''; for (const l of ls) { const r = $(l.dataset.p).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = l.dataset.p; } $('nav').classList.toggle('ple', scrollY > innerHeight * .7); if (k !== ara) { ara = k; ls.forEach(l => l.toggleAttribute('aria-current', l.dataset.p === k)); pas(); } };
+  const on = () => { const y = innerHeight * .4; let k = ''; for (const l of ls) { const r = $(l.dataset.p)?.getBoundingClientRect(); if (r && r.top < y && r.bottom > y) k = l.dataset.p; } $('nav').classList.toggle('ple', scrollY > innerHeight * .7); if (k !== ara) { ara = k; ls.forEach(l => $(l.dataset.p) && l.toggleAttribute('aria-current', l.dataset.p === k)); pas(); } };
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', () => { on(); pas(); }); document.fonts.ready.then(() => { on(); pas(); });
   $('mn').onclick = () => open($('menu')); $('menu').onclick = e => { if (e.target.closest('a')) $('menu').close(); }; }
 
