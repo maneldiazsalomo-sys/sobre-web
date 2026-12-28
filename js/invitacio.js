@@ -20,10 +20,10 @@ function Face() {
   sg.setAttribute('viewBox', '0 0 600 220'); sg.classList.add('sg'); pa.setAttribute('pathLength', '1'); sg.append(pa); nm.append(a, el('i', '', 'i'), z); tx.append(top, nm, dt, end); cd.append(tx, sg);
   return { cd, text(s, lang, kind = 'inv') {
     const L = TXT[lang], paid = s.m !== 'targeta', own = paid && kind === 'inv' && lang === s.langs[0] && (s.say || '').trim();
-    a.textContent = s.n1 || '·'; z.textContent = s.n2 || '·'; nm.children[1].textContent = { ca: 'i', es: 'y', fr: 'et', en: '&' }[lang]; cd.dataset.m = s.m; cd.dataset.l = s.l || 'anglesa';
+    a.textContent = s.n1 || '·'; z.textContent = s.n2 || '·'; nm.children[1].textContent = s.i && s.i !== 'i' ? s.i : { ca: 'i', es: 'y', fr: 'et', en: '&' }[lang]; cd.style.color = paid && esHex(s.t || '') ? fosc(s.t, 4.5, '#e9e4d2') : ''; cd.dataset.m = s.m; cd.dataset.l = s.l || 'anglesa';
     const n = Math.max((s.n1 || '').length, (s.n2 || '').length, 3); cd.style.setProperty('--n', Math.min(1, 7 / n));
     top.textContent = kind === 'save' ? L.save : kind === 'thx' ? L.thx : own || L.inv; top.style.setProperty('--k', Math.min(1, Math.sqrt(34 / Math.max(34, top.textContent.length))));
-    dt.textContent = longDate(s.day, lang) + (kind === 'inv' && s.hour ? `, ${L.at} ${s.hour}` : '');
+    dt.textContent = (s.d === 'xifres' && parseDay(s.day) ? s.day.split('-').reverse().join(' · ') : longDate(s.day, lang)) + (kind === 'inv' && s.hour ? `, ${L.at} ${s.hour}` : '');
     end.textContent = kind === 'save' ? L.saveEnd : kind === 'thx' ? L.thxEnd : s.where; const f = paid ? s.sig || '' : ''; if (pa.getAttribute('d') !== f) pa.setAttribute('d', f); sg.style.display = f ? '' : 'none';
     return `${top.textContent}. ${s.n1} i ${s.n2}. ${dt.textContent}. ${end.textContent}`; } };
 }
@@ -32,19 +32,24 @@ function Face() {
 const PRESA = { targeta: { card: [.142, .185, .715, .52], gir: 1.8 }, sobre: { card: [.125, .16, .74, .58], gir: 1, film: 1 }, cofre: { card: [.215, .4, .465, .48], gir: .5, film: 1 } };
 const arxiu = (m, c, f) => m === 'targeta' ? 'v/targeta.webp' : `v/${m}-${c}${f}`;
 function Stage(box) {
-  const say = el('p', 'sr'), tk = el('div', 'tk'), vi = el('video'), im0 = el('img'), im1 = el('img', 'hi'), face = Face(); let m = 'sobre', c = 'olivera', st = '', cb = null, viu = true;
-  vi.muted = vi.playsInline = true; vi.setAttribute('muted', ''); vi.setAttribute('playsinline', ''); vi.preload = 'none'; vi.tabIndex = -1; vi.setAttribute('aria-hidden', 'true'); im0.alt = im1.alt = ''; tk.append(im0, vi, im1, face.cd); box.append(say, tk);
+  const say = el('p', 'sr'), tk = el('div', 'tk'), vi = el('video'), im0 = el('img'), im1 = el('img', 'hi'), cv = el('canvas', 'tint'), face = Face(); let m = 'sobre', c = 'olivera', st = '', cb = null, viu = true, raf;
+  const base = () => esHex(c) ? Tint.va ? 'olivera' : filmat(c) : c;
+  // Color lliure: el que tocaria veure (foto tancada, vídeo o foto oberta) es tenyeix al llenç de sobre
+  const pinta = () => { const lliure = esHex(c) && !!PRESA[m].film; cv.hidden = !lliure; if (!lliure) return; let f = st === '0' ? im0 : im1; if (st === 'pl') f = vi.readyState > 1 && vi.currentTime > 0 ? vi : im0; if (st === 'fi' && !(im1.complete && im1.naturalWidth)) f = vi.readyState > 1 ? vi : im0; if ((f === vi || f.complete && f.naturalWidth) && !Tint.pinta(f, m, c, cv)) { cv.hidden = true; const b = filmat(c); posa(im0, arxiu(m, b, '-0.webp')); posa(im1, arxiu(m, b, '-1.webp')); posa(vi, arxiu(m, b, '.mp4')); } };
+  const roda = () => { cancelAnimationFrame(raf); if (st !== 'pl' || !esHex(c)) return; pinta(); raf = requestAnimationFrame(roda); };
+  im0.onload = im1.onload = () => pinta();
+  vi.muted = vi.playsInline = true; vi.setAttribute('muted', ''); vi.setAttribute('playsinline', ''); vi.preload = 'none'; vi.tabIndex = -1; vi.setAttribute('aria-hidden', 'true'); im0.alt = im1.alt = ''; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; tk.append(im0, vi, im1, cv, face.cd); box.append(say, tk);
   const encaixa = () => { const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return; const N = box.dataset.nav && innerWidth > 900 ? 76 : 0, w = Math.max(W, H * 9 / 16), h = w * 16 / 9, [x, y, a, b] = PRESA[m].card; Object.assign(tk.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (H - h) / 2 + 'px' });
     const k = Math.max(1, Math.min(W * .9 / (a * w), (H - N) * .88 / (b * h), 1.9)), cx = (x + a / 2) * w, cy = (y + b / 2) * h, X0 = (W - w) / 2, Y0 = (H - h) / 2; const X = lim(W / 2 - cx * k, W - w * k, 0) - X0, Y = lim((H + N) / 2 - cy * k, H - h * k, 0) - Y0;
     tk.style.setProperty('--z', `translate(${X}px,${Y}px) scale(${k})`); Object.assign(face.cd.style, { left: x * 100 + '%', top: y * 100 + '%', width: a * 100 + '%', height: b * 100 + '%', rotate: PRESA[m].gir + 'deg' }); };
   const ro = new ResizeObserver(encaixa); ro.observe(box); const posa = (e, u) => { if (e.getAttribute('src') !== u) e.src = u; };
-  const estat = (n, now) => { st = n; box.classList.toggle('ara', !!now); box.dataset.st = n; };
+  const estat = (n, now) => { st = n; box.classList.toggle('ara', !!now); box.dataset.st = n; pinta(); roda(); };
   const o = { get moves() { return !!PRESA[m].film && !CALM; }, get open() { return st === 'fi'; },
-    set(nm, nc) { const canvi = nm !== m || nc !== c || !im1.getAttribute('src'); m = nm; c = nc; if (!canvi) return; const p = st; vi.pause(); posa(im1, arxiu(m, c, '-1.webp')); if (PRESA[m].film) { posa(im0, arxiu(m, c, '-0.webp')); posa(vi, arxiu(m, c, '.mp4')); } else { im0.removeAttribute('src'); vi.removeAttribute('src'); } encaixa(); if (p === 'pl' || !PRESA[m].film) estat('fi', true); },
+    set(nm, nc) { const era = m + base(), canvi = nm !== m || nc !== c || !im1.getAttribute('src'); m = nm; c = nc; if (!canvi) return; if (era === m + base() && im1.getAttribute('src')) return pinta(); const p = st, b = base(); vi.pause(); posa(im1, arxiu(m, b, '-1.webp')); if (PRESA[m].film) { posa(im0, arxiu(m, b, '-0.webp')); posa(vi, arxiu(m, b, '.mp4')); } else { im0.removeAttribute('src'); vi.removeAttribute('src'); } encaixa(); if (p === 'pl' || !PRESA[m].film) estat('fi', true); else pinta(); },
     text(s, lang, kind) { say.textContent = face.text(s, lang, kind); },
     closed() { if (!o.moves) return o.done(); vi.preload = 'auto'; vi.pause(); try { vi.currentTime = 0; } catch {} estat('0', true); },
     play(wait = 0, f) { cb = f; if (!o.moves) { o.done(); return f?.(); } if (st !== '0') o.closed(); const jo = st; clearTimeout(o.t); o.t = setTimeout(() => { if (!viu || st !== '0') return; estat('pl'); vi.play().catch(() => st === 'pl' && acaba()); }, wait); },
-    done() { clearTimeout(o.t); vi.pause(); estat('fi', true); }, destroy() { viu = false; clearTimeout(o.t); ro.disconnect(); vi.pause(); vi.removeAttribute('src'); vi.load(); } };
+    done() { clearTimeout(o.t); vi.pause(); estat('fi', true); }, destroy() { viu = false; clearTimeout(o.t); cancelAnimationFrame(raf); ro.disconnect(); vi.pause(); vi.removeAttribute('src'); vi.load(); } };
   const acaba = () => { if (st !== 'pl') return; estat('fi'); cb?.(); cb = null; }; vi.onended = acaba; vi.onerror = () => { if (st === 'pl') acaba(); };
   return o;
 }
@@ -60,7 +65,7 @@ function Invite(root) {
   const o = { stage,
     render(state, k = 'inv', ph = []) {
       s = state; kind = k; photos = ph; stage.set(s.m, s.c); const ls = s.m === 'cofre' ? s.langs : [s.langs[0]]; if (!ls.includes(lang)) lang = ls[0];
-      const L = TXT[lang]; root.lang = lang; stage.text(s, lang, kind);
+      const L = TXT[lang], cl = s.m === 'targeta' ? COL.olivera[1] : hexDe(s.c); root.lang = lang; root.style.setProperty('--accent', fosc(cl)); root.style.setProperty('--rosa', `color-mix(in srgb,${cl} 34%,#fff)`); root.style.setProperty('--mira', `color-mix(in srgb,${cl} 20%,#fff)`); stage.text(s, lang, kind);
       hint.textContent = s.m === 'cofre' ? L.box : L.seal;
       lg.replaceChildren(...(ls.length > 1 ? ls.map(x => { const b = el('button', '', x.toUpperCase()); b.type = 'button'; b.ariaPressed = x === lang; b.ariaLabel = LANGS[x]; b.onclick = () => { lang = x; o.render(s, kind, photos); }; return b; }) : [])); lg.hidden = ls.length < 2;
       clearInterval(tick); body.replaceChildren(); const sec = (cls, title) => { const e = el('section', cls); if (title) e.append(el('h4', '', title)); body.append(e); return e; };
