@@ -12,7 +12,7 @@ const kitPages = (() => {
   return d => {
     const pages = [], page = (name, w, h, one) => { const p = { name, w, h, one, items: [], cuts: [] }; pages.push(p); return p; };
     const T = (p, t, x, y, size, it, col) => p.items.push({ t, x, y, size, it, col: col || INK });
-    const names = `${d.n1} i ${d.n2}`;
+    const names = els(d);
     // Menú: dos per full A4 apaïsat
     const courses = d.menu.split('\n').map(x => x.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i), l.slice(i + 1).trim()] : ['', l]; });
     const m = page('Menú', 297, 210, true); m.cuts.push([148.5, 0, 148.5, 210]);
@@ -43,7 +43,7 @@ const kitSvg = p => { const S = 'http://www.w3.org/2000/svg', v = document.creat
   for (const i of p.items) { const t = document.createElementNS(S, 'text'); Object.entries({ x: i.x, y: i.y, 'font-size': i.size / 2.8346, fill: i.col, 'text-anchor': 'middle', 'font-family': i.size >= 24 && !i.it ? TITOLS : LLETRES, 'font-style': i.it ? 'italic' : 'normal' }).forEach(e => t.setAttribute(...e)); t.textContent = i.t; v.append(t); } return v; };
 const script = src => new Promise((r, j) => { if (document.querySelector(`script[src="${src}"]`)) return r(); const s = el('script'); s.src = src; s.onload = r; s.onerror = () => { s.remove(); j(new Error(src)); }; document.head.append(s); });
 async function kitPdf(d) {
-  await Promise.all([script('js/jspdf.umd.min.js'), script('js/lletra.js')]);
+  await Promise.all([script(CAMI + 'js/jspdf.umd.min.js'), script(CAMI + 'js/lletra.js')]);
   const ps = kitPages(d), o = p => p.w > p.h ? 'landscape' : 'portrait', doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: o(ps[0]) });
   doc.addFileToVFS('n.ttf', LLETRA.n); doc.addFont('n.ttf', 'Bod', 'normal'); doc.addFileToVFS('i.ttf', LLETRA.i); doc.addFont('i.ttf', 'Bod', 'italic'); doc.addFileToVFS('b.ttf', LLETRA.b); doc.addFont('b.ttf', 'Bod', 'bold'); doc.setProperties({ title: 'Kit per imprimir' });
   ps.forEach((p, i) => { if (i) doc.addPage('a4', o(p)); doc.setDrawColor(205); doc.setLineWidth(.15); doc.setLineDashPattern([2, 2], 0); for (const c of p.cuts) doc.line(...c);

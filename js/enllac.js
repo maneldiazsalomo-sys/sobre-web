@@ -11,6 +11,6 @@ const Enllac = (() => {
     async fes(s, base) { const o = {}; for (const k in s) if (!['sig', 'xs', 'xk', 'xt'].includes(k) && JSON.stringify(s[k]) !== JSON.stringify(base[k])) o[k] = s[k]; if (s.sig && s.m !== 'targeta') try { o.f = plega(s.sig); } catch {} const u = new TextEncoder().encode(JSON.stringify(o)); try { return 'z' + b64(await passa(u, CompressionStream)); } catch { return 'p' + b64(u); } },
     async llegeix(t) { let u = de64(t.slice(1)); if (t[0] === 'z') u = await passa(u, DecompressionStream); const o = JSON.parse(new TextDecoder().decode(u)); if (Array.isArray(o.f)) o.sig = desplega(o.f); delete o.f; return o; },
     // Fora de la web (per exemple, a la còpia privada) l'enllaç ha d'apuntar a la web de prova
-    get arrel() { return /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? location.origin + location.pathname : 'https://maneldiazsalomo-sys.github.io/sobre-web/'; },
+    get arrel() { return /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? location.origin + location.pathname : 'https://maneldiazsalomo-sys.github.io/sobre-web/' + CARPETA; },
     get rebut() { const m = /^#i=([zp][\w-]+)(?:&per=([^&]*))?/.exec(location.hash); let per = ''; try { per = decodeURIComponent(m?.[2] || '').slice(0, 28); } catch {} return m && { t: m[1], per }; } };
 })();
